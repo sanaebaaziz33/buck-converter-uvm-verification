@@ -1,0 +1,85 @@
+COVERGROUP COVERAGE:
+-----------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal    Status               
+                                                                                              
+-----------------------------------------------------------------------------------------------
+ TYPE /tb_top/u_coverage/cg_fsm                        94.44%        100    Uncovered            
+    covered/total bins:                                    15         16                      
+    missing/total bins:                                     1         16                      
+    % Hit:                                             93.75%        100                      
+    Coverpoint cg_fsm::cp_scenario                    100.00%        100    Covered              
+        covered/total bins:                                 6          6                      
+        missing/total bins:                                 0          6                      
+        % Hit:                                        100.00%        100                      
+    Coverpoint cg_fsm::cp_etat                        100.00%        100    Covered              
+        covered/total bins:                                 4          4                      
+        missing/total bins:                                 0          4                      
+        % Hit:                                        100.00%        100                      
+    Coverpoint cg_fsm::cp_transition                   83.33%        100    Uncovered            
+        covered/total bins:                                 5          6                      
+        missing/total bins:                                 1          6                      
+        % Hit:                                         83.33%        100                      
+ Covergroup instance \/tb_top/u_coverage/c_fsm         94.44%        100    Uncovered            
+    covered/total bins:                                    15         16                      
+    missing/total bins:                                     1         16                      
+    % Hit:                                             93.75%        100                      
+    Coverpoint cp_scenario                            100.00%        100    Covered              
+        covered/total bins:                                 6          6                      
+        missing/total bins:                                 0          6                      
+        % Hit:                                        100.00%        100                      
+        bin nominal                                   1701019          1    Covered              
+        bin uvp                                            10          1    Covered              
+        bin ovp                                            10          1    Covered              
+        bin ocp                                            10          1    Covered              
+        bin uvlo                                           10          1    Covered              
+        bin reset                                          44          1    Covered              
+    Coverpoint cp_etat                                100.00%        100    Covered              
+        covered/total bins:                                 4          4                      
+        missing/total bins:                                 0          4                      
+        % Hit:                                        100.00%        100                      
+        bin idle                                           85          1    Covered              
+        bin startup                                        60          1    Covered              
+        bin run                                       1700954          1    Covered              
+        bin fault                                           4          1    Covered              
+    Coverpoint cp_transition                           83.33%        100    Uncovered            
+        covered/total bins:                                 5          6                      
+        missing/total bins:                                 1          6                      
+        % Hit:                                         83.33%        100                      
+        bin idle_startup                                    6          1    Covered              
+        bin startup_run                                     6          1    Covered              
+        bin startup_fault                                   0          1    ZERO                 
+        bin run_fault                                       4          1    Covered              
+        bin fault_idle                                      4          1    Covered              
+        bin run_reset                                       2          1    Covered              
+ TYPE /tb_top/u_coverage/cg_protection                 75.00%        100    Uncovered            
+    covered/total bins:                                     5          6                      
+    missing/total bins:                                     1          6                      
+    % Hit:                                             83.33%        100                      
+    Coverpoint cg_protection::cp_protection           100.00%        100    Covered              
+        covered/total bins:                                 4          4                      
+        missing/total bins:                                 0          4                      
+        % Hit:                                        100.00%        100                      
+    Coverpoint cg_protection::cp_armement_uvp          50.00%        100    Uncovered            
+        covered/total bins:                                 1          2                      
+        missing/total bins:                                 1          2                      
+        % Hit:                                         50.00%        100                      
+ Covergroup instance \/tb_top/u_coverage/c_prot        75.00%        100    Uncovered            
+    covered/total bins:                                     5          6                      
+    missing/total bins:                                     1          6                      
+    % Hit:                                             83.33%        100                      
+    Coverpoint cp_protection                          100.00%        100    Covered              
+        covered/total bins:                                 4          4                      
+        missing/total bins:                                 0          4                      
+        % Hit:                                        100.00%        100                      
+        bin uvp                                             1          1    Covered              
+        bin ovp                                             1          1    Covered              
+        bin ocp                                             1          1    Covered              
+        bin uvlo                                            1          1    Covered              
+    Coverpoint cp_armement_uvp                         50.00%        100    Uncovered            
+        covered/total bins:                                 1          2                      
+        missing/total bins:                                 1          2                      
+        % Hit:                                         50.00%        100                      
+        bin par_vout_good                                   1          1    Covered              
+        bin par_delai_5ms                                   0          1    ZERO                 
+
+TOTAL COVERGROUP COVERAGE: 84.72%  COVERGROUP TYPES: 2
