@@ -1,0 +1,21 @@
+
+# QuestaSim compiled files
+work/
+modelsim.ini
+*.qdb
+*.qpg
+
+# Simulation temporary files
+transcript
+vsim.wlf
+*.wlf
+*.vcd
+
+# Temporary files
+*.tmp
+*.bak
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
