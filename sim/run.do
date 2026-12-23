@@ -2,30 +2,25 @@
 # QuestaSim 10.7c - Buck Converter RTL/RNM + UVM 1.1d
 # Run this script from the repository root after compilation:
 #   do sim/run.do
-#
-# The known top-level hierarchy from the previous simulations was
-# tb_buck_rtl_rnm. If the module declared in verification/tb_top.sv
-# has a different name, replace work.tb_buck_rtl_rnm below.
 
 transcript off
 file mkdir results
 file mkdir results/logs
 file mkdir results/coverage
-
 transcript file results/logs/simulation.log
 
-# Launch the UVM testbench.
-vsim -voptargs=+acc -L mtiUvm work.tb_buck_rtl_rnm
+# Launch the UVM testbench (top-level module: tb_top, test: buck_test)
+vsim -coverage -voptargs=+acc -L mtiUvm work.tb_top
 
-# Record waveforms (optional; large WLF files should not be committed).
+# Record waveforms (large WLF files should not be committed)
 log -r /*
-# Uncomment the next line if you want to open the waveform viewer:
-# add wave -r /*
 
 run -all
 
-# Save functional/code coverage database when coverage is enabled.
+# Reports (written to the log and to results/)
+assertion report -verbose -r /tb_top/*
 coverage save results/coverage/buck_coverage.ucdb
+coverage report -detail -cvg -file results/coverage_report.txt
 
 transcript file
 transcript on
