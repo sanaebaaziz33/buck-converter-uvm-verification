@@ -16,8 +16,7 @@ if {[file exists work]} {
 vlib work
 vmap work work
 
-# Compile design sources.
-# Keep the filenames and paths synchronized with the actual repository.
+# Design sources (RTL) and real-number model (RNM)
 vlog -sv -work work \
     rtl/dpwm.sv \
     rtl/pid_ctrl.sv \
@@ -27,12 +26,14 @@ vlog -sv -work work \
     rtl/buck_top.sv \
     rnm/buck_plant.sv
 
-# Compile the verification interface and UVM package.
-vlog -sv -work work -L mtiUvm verification/interface/buck_interface.sv
-vlog -sv -work work -L mtiUvm verification/packages/buck_uvm_pkg.sv
-
-# Compile the testbench top last.
-vlog -sv -work work -L mtiUvm verification/tb_top.sv
+# Verification sources, in dependency order:
+# interface -> assertions/coverage modules -> UVM package -> testbench top
+vlog -sv -work work -L mtiUvm +incdir+verification-uvm \
+    verification-uvm/buck_interface.sv \
+    verification-uvm/buck_assertions.sv \
+    verification-uvm/buck_coverage.sv \
+    verification-uvm/buck_uvm_pkg.sv \
+    verification-uvm/tb_top.sv
 
 transcript file
 transcript on
